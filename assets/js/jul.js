@@ -38,11 +38,15 @@
   function lights() {
     var w = el("div", "jul-lights");
     w.setAttribute("aria-hidden", "true");
-    for (var i = 0; i < 40; i++) {
-      var s = el("span");
-      s.style.setProperty("--bulb", BULBS[i % BULBS.length]);
-      s.style.animationDelay = (-((i * 0.4) % 2.4)).toFixed(1) + "s";
-      w.appendChild(s);
+    for (var i = 0; i < 24; i++) {
+      var seg = el("i", "jul-seg");
+      seg.innerHTML = '<svg viewBox="0 0 100 22" preserveAspectRatio="none"><path d="M0 2 Q50 22 100 2"/></svg>';
+      var b = el("span", "jul-bulb");
+      b.style.setProperty("--bulb", BULBS[i % BULBS.length]);
+      b.style.setProperty("--delay", (-((i * 0.7) % 3)).toFixed(1) + "s");
+      b.style.setProperty("--tilt", (((i * 7) % 17) - 8) + "deg");
+      seg.appendChild(b);
+      w.appendChild(seg);
     }
     return w;
   }
@@ -50,14 +54,16 @@
   function snow() {
     var w = el("div", "jul-snow");
     w.setAttribute("aria-hidden", "true");
-    for (var i = 0; i < 28; i++) {
+    for (var i = 0; i < 44; i++) {
       var s = el("span");
-      var size = 2 + (i % 3);
+      var big = i % 5 === 0;
+      var size = big ? 5 + (i % 3) : 2 + (i % 3);
       s.style.left = ((i * 37) % 100) + "%";
       s.style.width = s.style.height = size + "px";
-      s.style.setProperty("--d", (10 + ((i * 7) % 9)) + "s");
-      s.style.setProperty("--delay", -((i * 5) % 16) + "s");
-      s.style.setProperty("--drift", (((i * 11) % 50) - 25) + "px");
+      s.style.setProperty("--d", (big ? 16 : 9) + ((i * 7) % 9) + "s");
+      s.style.setProperty("--delay", -((i * 5) % 18) + "s");
+      s.style.setProperty("--drift", (((i * 11) % 60) - 30) + "px");
+      if (big) { s.style.setProperty("--blur", "1.2px"); s.style.setProperty("--o", ".7"); }
       w.appendChild(s);
     }
     return w;
@@ -72,15 +78,55 @@
     hero.appendChild(lights());
   }
 
-  function sticker() {
-    var cta = document.querySelector(".section-hero-photo .hero-cta-group");
-    if (!cta) return;
-    var s = el("span", "jul-sticker");
-    s.setAttribute("aria-hidden", "true");
-    s.innerHTML =
-      '<svg viewBox="0 0 100 100"><polygon points="50,0 57.5,7.6 67.1,3 71.5,12.8 82.1,11.7 82.9,22.4 93.3,25 90.4,35.3 99.2,41.3 93,50 99.2,58.7 90.4,64.7 93.3,75 82.9,77.6 82.1,88.3 71.5,87.2 67.1,97 57.5,92.4 50,100 42.5,92.4 32.9,97 28.5,87.2 17.9,88.3 17.1,77.6 6.7,75 9.6,64.7 .8,58.7 7,50 .8,41.3 9.6,35.3 6.7,25 17.1,22.4 17.9,11.7 28.5,12.8 32.9,3 42.5,7.6" fill="#d62839" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><circle cx="50" cy="50" r="36" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1" stroke-dasharray="2 3"/></svg>' +
-      '<span class="jul-sticker-text"><small>God</small><b>jul!</b></span>';
-    cta.appendChild(s);
+  function bauble(color, x, len, r, swing) {
+    var b = el("span", "jul-bauble");
+    b.style.left = x + "px";
+    b.style.setProperty("--swing", swing + "s");
+    var id = "jg" + x;
+    var h = r * 2 + 10;
+    b.innerHTML =
+      '<i style="height:' + len + 'px"></i>' +
+      '<svg width="' + r * 2 + '" height="' + h + '" viewBox="0 0 ' + r * 2 + " " + h + '">' +
+      '<defs><radialGradient id="' + id + '" cx="35%" cy="35%" r="70%">' +
+      '<stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".2" stop-color="#fff" stop-opacity="0"/>' +
+      '<stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient></defs>' +
+      '<rect x="' + (r - 6) + '" y="0" width="12" height="10" rx="2" fill="#d9a21b"/>' +
+      '<circle cx="' + r + '" cy="' + (r + 9) + '" r="' + r + '" fill="' + color + '"/>' +
+      '<circle cx="' + r + '" cy="' + (r + 9) + '" r="' + r + '" fill="url(#' + id + ')"/>' +
+      "</svg>";
+    return b;
+  }
+
+  function greeting() {
+    var hero = document.querySelector(".section-hero-photo");
+    if (!hero) return;
+    var font = document.createElement("link");
+    font.rel = "stylesheet";
+    font.href = "https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap";
+    document.head.appendChild(font);
+
+    var baubles = el("div", "jul-baubles");
+    baubles.setAttribute("aria-hidden", "true");
+    baubles.appendChild(bauble("#d62839", 30, 200, 28, 4.6));
+    baubles.appendChild(bauble("#d9a21b", 140, 160, 20, 5.4));
+    baubles.appendChild(bauble("#2f9e6b", 245, 250, 24, 5));
+    baubles.appendChild(bauble("#d62839", 360, 175, 17, 6));
+    hero.appendChild(baubles);
+
+    var g = el("div", "jul-greeting");
+    g.innerHTML =
+      '<span class="jul-greeting-script">God jul</span>' +
+      '<span class="jul-greeting-sub">&amp; gott nytt år</span>' +
+      '<span class="jul-greeting-from">önskar alla vi på Effektiv Media</span>';
+    var container = hero.querySelector(".container");
+    var sub = hero.querySelector(".hero-photo-content .sub-title");
+    var mq = window.matchMedia("(max-width: 1199px)");
+    function place() {
+      if (mq.matches && sub) sub.parentNode.insertBefore(g, sub);
+      else container.appendChild(g);
+    }
+    place();
+    if (mq.addEventListener) mq.addEventListener("change", place);
   }
 
   function footer() {
@@ -92,7 +138,7 @@
   function init() {
     banner();
     decorateHero();
-    sticker();
+    greeting();
     footer();
   }
 

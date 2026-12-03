@@ -44,32 +44,43 @@ html.jul-banner-off .jul-banner { display: none; }
   animation: jul-fade-in .8s ease both;
 }
 
-/* ---------- Ljusslinga ---------- */
+/* ---------- Ljusslinga med sladd ---------- */
 .jul-lights {
-  position: absolute; left: 0; right: 0; top: 0; z-index: 2; pointer-events: none;
-  display: flex; justify-content: space-between; padding: 0 8px; overflow: hidden;
+  position: absolute; left: 0; right: 0; top: 0; z-index: 4; height: 54px; pointer-events: none;
+  display: flex; overflow: hidden;
 }
-.jul-lights::before {
-  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, .18); border-radius: 0 0 50% 50% / 0 0 100% 100%;
+.jul-seg { position: relative; flex: 1 1 0; min-width: 0; height: 100%; }
+.jul-seg svg { position: absolute; left: 0; top: 0; width: 100%; height: 22px; overflow: visible; }
+.jul-seg path { fill: none; stroke: #1d2b22; stroke-width: 2.2; vector-effect: non-scaling-stroke; }
+.jul-bulb {
+  position: absolute; left: 50%; top: 11px; width: 13px; margin-left: -6.5px;
+  transform: rotate(var(--tilt, 0deg)); transform-origin: 50% 0;
 }
-.jul-lights span {
-  display: block; width: 9px; height: 13px; border-radius: 50% 50% 55% 55%;
-  background: var(--bulb); box-shadow: 0 0 10px 2px var(--bulb);
-  animation: jul-bulb 2.4s ease-in-out infinite;
+.jul-bulb::before { /* sockel */
+  content: ""; display: block; width: 7px; height: 6px; margin: 0 auto; border-radius: 2px 2px 1px 1px;
+  background: linear-gradient(90deg, #3a463d, #6d7a70, #3a463d);
 }
-.jul-lights span:nth-child(even) { margin-top: 6px; }
-@keyframes jul-bulb { 0%, 100% { opacity: 1; } 50% { opacity: .35; box-shadow: 0 0 3px 0 var(--bulb); } }
+.jul-bulb::after { /* glaset */
+  content: ""; display: block; width: 13px; height: 19px; margin-top: -1px;
+  border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%;
+  background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.85) 0 12%, var(--bulb) 45%);
+  box-shadow: 0 0 12px 3px var(--bulb), 0 0 28px 8px color-mix(in srgb, var(--bulb) 45%, transparent);
+  animation: jul-bulb 3s ease-in-out infinite; animation-delay: var(--delay, 0s);
+}
+@keyframes jul-bulb {
+  0%, 100% { opacity: 1; filter: brightness(1.15); }
+  50% { opacity: .55; filter: brightness(.7); box-shadow: 0 0 4px 1px var(--bulb); }
+}
 
 /* ---------- Snöfall ---------- */
 .jul-snow { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
 .jul-snow span {
-  position: absolute; top: -12px; border-radius: 50%; background: #fff; opacity: .85; filter: blur(.4px);
+  position: absolute; top: -12px; border-radius: 50%; background: #fff; opacity: var(--o, .85); filter: blur(var(--blur, .4px));
   animation: jul-snowfall var(--d, 12s) linear var(--delay, 0s) infinite;
 }
 @keyframes jul-snowfall { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(var(--drift, 0px), 105vh, 0); } }
 @media (max-width: 767px) {
-  .jul-snow span:nth-child(n+15), .jul-lights span:nth-child(even) { display: none; }
+  .jul-snow span:nth-child(n+20), .jul-seg:nth-child(n+13) { display: none; }
 }
 
 /* Innehållet ska ligga över snö och slinga */
@@ -77,23 +88,39 @@ html.theme-jul .section-hero-photo .container,
 html.theme-jul .page-title > .container,
 html.theme-jul .page-title-content { position: relative; z-index: 3; }
 
-/* ---------- "God jul"-stjärna vid CTA:n på startsidan ---------- */
-html.theme-jul .hero-cta-group { position: relative; width: fit-content; max-width: 100%; }
-.jul-sticker {
-  position: absolute; z-index: 4; pointer-events: none;
-  width: 92px; height: 92px; display: flex; align-items: center; justify-content: center;
-  color: #fff; text-align: center; line-height: 1;
-  right: -112px; top: -50px;
-  animation: jul-wobble 4s ease-in-out infinite; transform: rotate(12deg);
+/* ---------- Julkulor som hänger från överkanten (startsidan, desktop) ---------- */
+.jul-baubles { position: absolute; top: 0; right: 4%; z-index: 3; width: 440px; height: 340px; pointer-events: none; }
+.jul-bauble { position: absolute; top: 0; display: flex; flex-direction: column; align-items: center; transform-origin: 50% 0; animation: jul-swing var(--swing, 5s) ease-in-out infinite alternate; }
+.jul-bauble i { display: block; width: 1.5px; background: linear-gradient(rgba(255,255,255,.15), rgba(255,255,255,.6)); }
+.jul-bauble svg { display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.45)); }
+@keyframes jul-swing { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+
+/* ---------- Stor julhälsning ---------- */
+.jul-greeting {
+  position: absolute; z-index: 4; right: 6%; top: 50%; transform: translateY(-30%) rotate(-5deg);
+  text-align: center; color: #fff; pointer-events: none; line-height: 1;
+  animation: jul-greeting-in 1s cubic-bezier(.2,.8,.2,1) both .4s;
 }
-.jul-sticker svg { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .35)); }
-.jul-sticker-text { position: relative; display: flex; flex-direction: column; align-items: center; font-family: Manrope, sans-serif; }
-.jul-sticker-text small { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-.jul-sticker-text b { font-size: 22px; font-weight: 800; margin-top: 2px; }
-@keyframes jul-wobble { 0%, 100% { transform: rotate(10deg) scale(1); } 50% { transform: rotate(16deg) scale(1.05); } }
-@media (max-width: 575px) {
-  .jul-sticker { width: 74px; height: 74px; right: 0; top: -70px; }
-  .jul-sticker-text b { font-size: 18px; }
+.jul-greeting-script {
+  display: block; font-family: "Dancing Script", "Brush Script MT", cursive; font-weight: 700;
+  font-size: clamp(88px, 8.4vw, 150px); letter-spacing: -.01em;
+  padding: 0 .22em .08em .12em; margin: 0 -.22em 0 -.12em;
+  background: linear-gradient(180deg, #fff 30%, #ffd9a0 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 4px 22px rgba(214, 40, 57, .55)) drop-shadow(0 2px 2px rgba(0,0,0,.4));
+}
+.jul-greeting-sub {
+  display: inline-block; margin-top: 10px; padding: 8px 18px; border-radius: 40px;
+  background: var(--jul-red); box-shadow: 0 8px 24px rgba(164, 22, 26, .45);
+  font-family: Manrope, sans-serif; font-weight: 800; font-size: 15px; letter-spacing: .12em; text-transform: uppercase;
+}
+.jul-greeting-from { display: block; margin-top: 12px; font-family: Manrope, sans-serif; font-weight: 600; font-size: 15px; color: rgba(255,255,255,.8); }
+@keyframes jul-greeting-in { from { opacity: 0; transform: translateY(-20%) rotate(-5deg) scale(.92); } to { opacity: 1; transform: translateY(-30%) rotate(-5deg); } }
+@media (max-width: 1199px) {
+  .jul-baubles { display: none; }
+  .jul-greeting { position: relative; right: auto; top: auto; transform: rotate(-4deg); margin: 6px 0 26px; text-align: left; animation: none; }
+  .jul-greeting-script { font-size: clamp(56px, 13vw, 96px); }
+  .jul-greeting-sub { font-size: 12px; padding: 6px 14px; margin-top: 6px; }
+  .jul-greeting-from { font-size: 13px; margin-top: 8px; }
 }
 
 /* ---------- Footer: polkagrisrand + hälsning ---------- */
@@ -104,9 +131,9 @@ html.theme-jul .footer { border-top: 6px solid transparent; border-image: repeat
 
 @media (prefers-reduced-motion: reduce) {
   .jul-snow { display: none; }
-  .jul-lights span, .jul-sticker, .jul-tint { animation: none; }
+  .jul-bulb::after, .jul-bauble, .jul-greeting, .jul-tint { animation: none; }
 }
 @media print {
-  .jul-banner, .jul-snow, .jul-lights, .jul-sticker, .jul-tint { display: none !important; }
+  .jul-banner, .jul-snow, .jul-lights, .jul-baubles, .jul-greeting, .jul-tint { display: none !important; }
   html.theme-jul body { padding-top: 0 !important; }
 }
