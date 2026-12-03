@@ -110,3 +110,17 @@
   cursor: pointer;
   font: inherit;
 }
+/* Huvudmenyn har sju flikar sedan "Ärende" lades till: tätare avstånd så att den får plats på 1200–1599 px */
+.box-nav-menu .item-link {
+  white-space: nowrap;
+}
+@media (min-width: 1200px) and (max-width: 1599px) {
+  .box-nav-menu {
+    gap: 30px;
+  }
+}
+@media (min-width: 1200px) and (max-width: 1319px) {
+  .box-nav-menu {
+    gap: 22px;
+  }
+}
