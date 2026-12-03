@@ -2,29 +2,250 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/about-us", "destination": "/om-oss", "permanent": true },
-    { "source": "/contact", "destination": "/kontakt", "permanent": true },
-    { "source": "/faqs", "destination": "/vanliga-fragor", "permanent": true }
+    {
+      "source": "/about-us",
+      "destination": "/om-oss",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/kontakt",
+      "permanent": true
+    },
+    {
+      "source": "/faqs",
+      "destination": "/vanliga-fragor",
+      "permanent": true
+    },
+    {
+      "source": "/valj-ratt-marknadsforing-byra-for-din-framgang",
+      "destination": "/guider/valja-marknadsforingsbyra",
+      "permanent": true
+    },
+    {
+      "source": "/marknadsforing-byra-sa-lyckas-ditt-foretag-i-sverige",
+      "destination": "/guider/valja-marknadsforingsbyra",
+      "permanent": true
+    },
+    {
+      "source": "/marknadsforing-byra-smart-tillvaxt-for-ditt-foretag",
+      "destination": "/guider/valja-marknadsforingsbyra",
+      "permanent": true
+    },
+    {
+      "source": "/fa-professionell-seo-hjalp-for-ditt-foretag-i-sverige-2",
+      "destination": "/guider/vad-kostar-seo",
+      "permanent": true
+    },
+    {
+      "source": "/anlita-en-seo-expert-for-din-digitala-framgang-2",
+      "destination": "/guider/vad-kostar-seo",
+      "permanent": true
+    },
+    {
+      "source": "/fa-optimal-seo-hjalp-oka-din-synlighet-online-2",
+      "destination": "/guider/vad-kostar-seo",
+      "permanent": true
+    },
+    {
+      "source": "/vad-ar-seo-och-varfor-ar-det-en-ovanligt-kraftfull-strategi-for-ditt-foretag",
+      "destination": "/guider/vad-ar-seo",
+      "permanent": true
+    },
+    {
+      "source": "/seo-hjalp-stark-din-digitala-narvaro",
+      "destination": "/guider/vad-ar-seo",
+      "permanent": true
+    },
+    {
+      "source": "/google-ads",
+      "destination": "/guider/google-ads-for-foretag",
+      "permanent": true
+    },
+    {
+      "source": "/digital-marknadsforing-nyckeln-till-framgang-i-sverige-4",
+      "destination": "/guider/digital-marknadsforing-smaforetag",
+      "permanent": true
+    },
+    {
+      "source": "/sociala-medier",
+      "destination": "/guider/digital-marknadsforing-smaforetag",
+      "permanent": true
+    },
+    {
+      "source": "/seo-och-marknadsforing",
+      "destination": "/seo-marknadsforing",
+      "permanent": true
+    },
+    {
+      "source": "/seo-sokmotorsoptimering",
+      "destination": "/seo-marknadsforing",
+      "permanent": true
+    },
+    {
+      "source": "/om-effektiv-media",
+      "destination": "/om-oss",
+      "permanent": true
+    },
+    {
+      "source": "/author/:path*",
+      "destination": "/om-oss",
+      "permanent": true
+    },
+    {
+      "source": "/blogg",
+      "destination": "/guider",
+      "permanent": true
+    },
+    {
+      "source": "/blogg/:path*",
+      "destination": "/guider",
+      "permanent": true
+    },
+    {
+      "source": "/category/:path*",
+      "destination": "/guider",
+      "permanent": true
+    },
+    {
+      "source": "/tag/:path*",
+      "destination": "/guider",
+      "permanent": true
+    },
+    {
+      "source": "/kodning-utveckling-din-digitala-framgangsresa",
+      "destination": "/utveckling-kodning",
+      "permanent": true
+    },
+    {
+      "source": "/kodning-utveckling-din-digitala-framgangsresa-3",
+      "destination": "/utveckling-kodning",
+      "permanent": true
+    },
+    {
+      "source": "/hemsida",
+      "destination": "/webbproduktion-design",
+      "permanent": true
+    },
+    {
+      "source": "/kampanj-hemsida",
+      "destination": "/webbproduktion-design",
+      "permanent": true
+    },
+    {
+      "source": "/digitala-korjournaler",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/effektiv-partner",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/cookie-policy-eu",
+      "destination": "/integritetspolicy",
+      "permanent": true
+    },
+    {
+      "source": "/booking-buddy",
+      "destination": "https://bookingbuddy.se",
+      "permanent": true
+    },
+    {
+      "source": "/digitalbyra-alingsas",
+      "destination": "/orter-vi-hjalper",
+      "permanent": true
+    },
+    {
+      "source": "/digitalbyra-goteborg",
+      "destination": "/orter-vi-hjalper",
+      "permanent": true
+    },
+    {
+      "source": "/digitalbyra-jonkoping",
+      "destination": "/orter-vi-hjalper",
+      "permanent": true
+    },
+    {
+      "source": "/digitalbyra-kinna",
+      "destination": "/orter-vi-hjalper",
+      "permanent": true
+    },
+    {
+      "source": "/digitalbyra-linkoping",
+      "destination": "/orter-vi-hjalper",
+      "permanent": true
+    },
+    {
+      "source": "/digitalbyra-malmo",
+      "destination": "/orter-vi-hjalper",
+      "permanent": true
+    },
+    {
+      "source": "/digitalbyra-orebro",
+      "destination": "/orter-vi-hjalper",
+      "permanent": true
+    },
+    {
+      "source": "/digitalbyra-stockholm",
+      "destination": "/orter-vi-hjalper",
+      "permanent": true
+    },
+    {
+      "source": "/digitalbyra-ulricehamn",
+      "destination": "/orter-vi-hjalper",
+      "permanent": true
+    },
+    {
+      "source": "/digitalbyra-uppsala",
+      "destination": "/orter-vi-hjalper",
+      "permanent": true
+    }
   ],
   "rewrites": [
-    { "source": "/arende/:token([0-9a-fA-F]{32})/fil/:id([0-9a-fA-F-]{8,64})", "destination": "/api/arende/fil?token=:token&id=:id" },
-    { "source": "/arende/:token([0-9a-fA-F]{32})", "destination": "/arende-status" }
+    {
+      "source": "/arende/:token([0-9a-fA-F]{32})/fil/:id([0-9a-fA-F-]{8,64})",
+      "destination": "/api/arende/fil?token=:token&id=:id"
+    },
+    {
+      "source": "/arende/:token([0-9a-fA-F]{32})",
+      "destination": "/arende-status"
+    }
   ],
   "headers": [
     {
       "source": "/arende/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "private, no-store" },
-        { "key": "Referrer-Policy", "value": "no-referrer" },
-        { "key": "X-Robots-Tag", "value": "noindex" }
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
       ]
     },
     {
       "source": "/arende-status",
       "headers": [
-        { "key": "Cache-Control", "value": "private, no-store" },
-        { "key": "Referrer-Policy", "value": "no-referrer" },
-        { "key": "X-Robots-Tag", "value": "noindex" }
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
       ]
     }
   ]
