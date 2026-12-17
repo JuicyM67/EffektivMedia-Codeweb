@@ -235,6 +235,8 @@
                         if (response.ok && result.ok) {
                             form.hidden = true;
                             success.hidden = false;
+                            // Konvertering för jobbannonsen i Meta; skickas bara om besökaren godkänt cookies.
+                            if (typeof window.trackMetaEvent === "function") window.trackMetaEvent("SubmitApplication");
                             success.focus({ preventScroll: true });
                             scrollToEl(success);
                         } else if (response.status === 413) {
