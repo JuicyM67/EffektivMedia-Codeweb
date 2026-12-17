@@ -25,7 +25,11 @@ const limited = createLimiter(5, 10 * 60 * 1000); // 5 applications per visitor 
 const FALLBACK = "Vi kunde inte skicka din ansökan just nu. Försök igen om en stund eller mejla hej@effektivmedia.nu.";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const EXPERIENCE = ["Mindre än 2 år", "2–4 år", "5–10 år", "Mer än 10 år"];
+const EXPERIENCE = [
+  "Mindre än 3 år", "3–5 år", "6–10 år", "Mer än 10 år",
+  // Tidigare alternativ, för besökare som har den gamla sidan öppen.
+  "Mindre än 2 år", "2–4 år", "5–10 år",
+];
 const START = ["Direkt", "Inom 1 månad", "Inom 3 månader", "Senare"];
 
 // First bytes of each accepted file type, so a renamed file can't get through.
