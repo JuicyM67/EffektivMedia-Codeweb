@@ -3,6 +3,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/leadsportalen",
+      "destination": "/mina-sidor",
+      "permanent": true
+    },
+    {
       "source": "/about-us",
       "destination": "/om-oss",
       "permanent": true

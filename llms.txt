@@ -10,7 +10,7 @@ Kontakt: hej@effektivmedia.nu · 010-182 25 90 · Viaredsvägen 32, Borås.
 - [Webbproduktion & Design](https://effektivmedia.nu/webbproduktion-design): Hemsidor och grafisk profil, byggda i bl.a. WordPress med Elementor och Divi.
 - [Utveckling & Kodning](https://effektivmedia.nu/utveckling-kodning): Skräddarsydda system, appar och integrationer.
 - [Effektiv Juridik](https://effektivmedia.nu/effektiv-juridik): Avtal, avtalsgranskning och GDPR-efterlevnad för företag, till fast pris.
-- [Leadsportalen](https://effektivmedia.nu/leadsportalen): Effektiv Medias eget kundportal-system för att följa leads, rankningar och rapporter i realtid.
+- [Mina sidor](https://effektivmedia.nu/mina-sidor): Kundportalen (tidigare Leadsportalen) där kunder ser placeringar i Google, kontakter från sajten, månadsrapporter, projekt, ärenden, fakturor och avtal.
 - [Signello](https://effektivmedia.nu/signello): Mjukvara för att skapa offerter och signera avtal juridiskt bindande med BankID.
 - [Stampello](https://effektivmedia.nu/stampello): Digitalt stämpelkort för Apple Wallet och Google Wallet, utan app.
 
