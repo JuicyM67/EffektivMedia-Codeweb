@@ -1,0 +1,19 @@
+/* Helgbanner överst, visas t.o.m. 7 januari 2027. Klassen .helg-banner-on sätts av skriptet i <head>.
+   Efter det kan filen, head-raderna och <div class="helg-banner"> tas bort. */
+.helg-banner { display: none; }
+html.helg-banner-on .helg-banner {
+  position: relative; z-index: 1000; min-height: 40px; padding: 10px 52px;
+  display: flex; align-items: center; justify-content: center;
+  background: #0B1BE6; color: #fff;
+  font-family: Manrope, sans-serif; font-size: 14px; font-weight: 600; line-height: 20px; text-align: center;
+}
+.helg-banner button {
+  position: absolute; top: 50%; right: 8px; transform: translateY(-50%);
+  width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; background: none; cursor: pointer;
+}
+.helg-banner button:hover, .helg-banner button:focus-visible { background: rgba(255, 255, 255, .18); }
+.helg-banner svg { width: 16px; height: 16px; }
+@media (max-width: 767px) { html.helg-banner-on .helg-banner { font-size: 13px; line-height: 18px; padding: 9px 46px 9px 16px; } }
+@media print { html.helg-banner-on .helg-banner { display: none; } }
